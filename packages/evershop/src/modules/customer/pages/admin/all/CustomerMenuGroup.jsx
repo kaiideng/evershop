@@ -1,9 +1,10 @@
 import { NavigationItemGroup } from '@components/admin/NavigationItemGroup';
 import { UsersIcon } from '@heroicons/react/24/solid';
+import { TrophyIcon } from '@heroicons/react/24/solid';
 import PropTypes from 'prop-types';
 import React from 'react';
 
-export default function CustomerMenuGroup({ customerGrid }) {
+export default function CustomerMenuGroup({ customerGrid, memberLevelGrid }) {
   return (
     <NavigationItemGroup
       id="customerMenuGroup"
@@ -13,6 +14,11 @@ export default function CustomerMenuGroup({ customerGrid }) {
           Icon: UsersIcon,
           url: customerGrid,
           title: 'Customers'
+        },
+        {
+          Icon: TrophyIcon,
+          url: memberLevelGrid,
+          title: 'Member Levels'
         }
       ]}
     />
@@ -20,7 +26,8 @@ export default function CustomerMenuGroup({ customerGrid }) {
 }
 
 CustomerMenuGroup.propTypes = {
-  customerGrid: PropTypes.string.isRequired
+  customerGrid: PropTypes.string.isRequired,
+  memberLevelGrid: PropTypes.string.isRequired
 };
 
 export const layout = {
@@ -31,5 +38,6 @@ export const layout = {
 export const query = `
   query Query {
     customerGrid: url(routeId:"customerGrid")
+    memberLevelGrid: url(routeId:"memberLevelGrid")
   }
 `;

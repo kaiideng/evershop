@@ -1,0 +1,82 @@
+type MemberLevel {
+  memberLevelId: Int!
+  uuid: String!
+  levelName: String!
+  levelOrder: Int!
+  status: Int!
+  description: String
+  conditions: [MemberLevelCondition!]!
+  benefits: [MemberLevelBenefit!]!
+  stats: MemberLevelStats!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type MemberLevelCondition {
+  conditionId: Int!
+  memberLevelId: Int!
+  conditionType: String!
+  conditionValue: Float!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type MemberLevelBenefit {
+  benefitId: Int!
+  memberLevelId: Int!
+  benefitType: String!
+  benefitValue: JSON!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type MemberLevelStats {
+  statsId: Int!
+  memberLevelId: Int!
+  memberCount: Int!
+  benefitUsage: JSON!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type MemberLevelConnection {
+  items: [MemberLevel!]!
+  total: Int!
+}
+
+extend type Query {
+  memberLevels(filters: [FilterInput!]): MemberLevelConnection!
+  memberLevel(id: Int!): MemberLevel
+  memberLevelByUuid(uuid: String!): MemberLevel
+}
+
+extend type Mutation {
+  createMemberLevel(input: MemberLevelInput!): MemberLevel!
+  updateMemberLevel(id: Int!, input: MemberLevelInput!): MemberLevel!
+  deleteMemberLevel(id: Int!): Boolean!
+  addMemberLevelCondition(input: MemberLevelConditionInput!): MemberLevelCondition!
+  updateMemberLevelCondition(id: Int!, input: MemberLevelConditionInput!): MemberLevelCondition!
+  deleteMemberLevelCondition(id: Int!): Boolean!
+  addMemberLevelBenefit(input: MemberLevelBenefitInput!): MemberLevelBenefit!
+  updateMemberLevelBenefit(id: Int!, input: MemberLevelBenefitInput!): MemberLevelBenefit!
+  deleteMemberLevelBenefit(id: Int!): Boolean!
+}
+
+input MemberLevelInput {
+  levelName: String!
+  levelOrder: Int!
+  status: Int!
+  description: String
+}
+
+input MemberLevelConditionInput {
+  memberLevelId: Int!
+  conditionType: String!
+  conditionValue: Float!
+}
+
+input MemberLevelBenefitInput {
+  memberLevelId: Int!
+  benefitType: String!
+  benefitValue: JSON!
+}
