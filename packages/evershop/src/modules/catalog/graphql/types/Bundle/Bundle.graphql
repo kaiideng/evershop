@@ -1,0 +1,55 @@
+type Bundle {
+  bundleId: Int!
+  uuid: String!
+  name: String!
+  sku: String!
+  price: Price!
+  specialPrice: Price
+  specialPriceFrom: String
+  specialPriceTo: String
+  stockRule: String!
+  participateInPromotions: Boolean!
+  status: Boolean!
+  products: [BundleProduct!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type BundleProduct {
+  bundleProductId: Int!
+  bundleId: Int!
+  productId: Int!
+  qty: Int!
+  product: Product!
+}
+
+type BundleConnection {
+  items: [Bundle!]!
+  total: Int!
+}
+
+extend type Query {
+  bundles(filters: [FilterInput!]): BundleConnection!
+  bundle(id: Int!): Bundle
+  bundleBySku(sku: String!): Bundle
+}
+
+extend type Mutation {
+  createBundle(input: BundleInput!): Bundle!
+  updateBundle(id: Int!, input: BundleInput!): Bundle!
+  deleteBundle(id: Int!): Boolean!
+  addProductToBundle(bundleId: Int!, productId: Int!, qty: Int!): BundleProduct!
+  removeProductFromBundle(bundleId: Int!, productId: Int!): Boolean!
+}
+
+input BundleInput {
+  name: String!
+  sku: String!
+  price: Float!
+  specialPrice: Float
+  specialPriceFrom: String
+  specialPriceTo: String
+  stockRule: String
+  participateInPromotions: Boolean
+  status: Boolean
+}
